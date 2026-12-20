@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://buj3ygquaotr3"]
+
+[ext_resource type="PackedScene" uid="uid://dd4cvc8ih5gdx" path="res://scenes/player/player.tscn" id="1_oln6m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lmyd1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_oln6m"]
+
+[node name="TesteLevel" type="Node3D" unique_id=1863505888]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1301058699]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1765312014]
+transform = Transform3D(40, 0, 0, 0, 1, 0, 0, 0, 40, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_lmyd1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1567255744]
+transform = Transform3D(40, 0, 0, 0, 1, 0, 0, 0, 40, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_oln6m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=884379931]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="CharacterBody3D" parent="." unique_id=602021442 instance=ExtResource("1_oln6m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
