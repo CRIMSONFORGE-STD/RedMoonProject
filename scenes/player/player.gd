@@ -6,7 +6,16 @@ extends CharacterBody3D
 @export var acceleration: float = 60.0
 @export var friction: float = 50.0
 
+# Variáveis Dash
+@export var dash_speed: float = 20.0
+@export var dash_duration: float = 0.15
+@export var dash_cooldown: float = 0.8
+
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+var dash_time_left: float = 0.0
+var dash_cooldown_left: float = 0.0
+var dash_direction: Vector3 = Vector3.ZERO
 
 @onready var head: Node3D = $Head
 
@@ -28,9 +37,19 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void: 
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+		
+	dash_time_left = move_toward(dash_time_left, 0.0, delta)
+	dash_cooldown_left = move_toward(dash_cooldown_left, 0.0, delta)
 	
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
+	if Input.is_action_just_pressed("dash") and dash_cooldown_left <= 0.0:
+		dash_time_left = dash_duration
+		dash_cooldown_left = dash_cooldown
+		dash_direction = direction
+		if dash_direction == Vector3.ZERO:
+			dash_direction = -transform.basis.z
 	
 	var horizontal: Vector2 = Vector2(velocity.x, velocity.z)
 	var target: Vector2 = Vector2(direction.x, direction.z) * speed
@@ -43,6 +62,10 @@ func _physics_process(delta: float) -> void:
 	
 	velocity.x = horizontal.x
 	velocity.z = horizontal.y
+	
+	if dash_time_left > 0.0:
+		velocity.x = dash_direction.x * dash_speed
+		velocity.z = dash_direction.z * dash_speed
 	
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
