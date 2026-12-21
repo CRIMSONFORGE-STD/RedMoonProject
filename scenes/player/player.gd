@@ -3,6 +3,8 @@ extends CharacterBody3D
 @export var mouse_sensitivity: float = 0.003
 @export var speed: float = 8.0
 @export var jump_velocity: float = 5.0
+@export var acceleration: float = 60.0
+@export var friction: float = 50.0
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -30,8 +32,17 @@ func _physics_process(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
+	var horizontal: Vector2 = Vector2(velocity.x, velocity.z)
+	var target: Vector2 = Vector2(direction.x, direction.z) * speed
+
+	var rate: float = friction
+	if direction != Vector3.ZERO:
+		rate = acceleration
+
+	horizontal = horizontal.move_toward(target, rate * delta)
+	
+	velocity.x = horizontal.x
+	velocity.z = horizontal.y
 	
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
