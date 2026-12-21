@@ -19,7 +19,7 @@ Em prototipagem. O protótipo cinza responde uma pergunta só: é divertido ser 
 
 - [x] Câmera em primeira pessoa com mouse
 - [x] Andar, gravidade e pulo
-- [ ] Dash e aceleração do movimento
+- [x] Dash e aceleração do movimento
 - [ ] Revólver com mira manual e feedback de impacto
 - [ ] 2 tipos de inimigo com spawn em ondas
 - [ ] XP, subida de nível e tela de 3 escolhas
@@ -46,6 +46,7 @@ Em prototipagem. O protótipo cinza responde uma pergunta só: é divertido ser 
 | Andar | W, A, S, D |
 | Olhar | Mouse |
 | Pular | Espaço |
+| Dash | Shift |
 | Soltar o cursor | Esc |
 
 ## Estrutura
