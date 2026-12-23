@@ -14,3 +14,19 @@ shape = SubResource("CapsuleShape3D_8afob")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1447117171]
+
+[node name="ShootRay" type="RayCast3D" parent="Head/Camera3D" unique_id=83768777]
+target_position = Vector3(0, 0, -100)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1421916200]
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD" unique_id=1413973642]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/CenterContainer" unique_id=533984381]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
