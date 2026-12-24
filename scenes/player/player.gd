@@ -11,6 +11,13 @@ extends CharacterBody3D
 var fire_cooldown_left: float = 0.0
 @onready var shoot_ray: RayCast3D = $Head/Camera3D/ShootRay
 
+@export var recoil_distance: float = 0.08
+@export var recoil_angle: float = 12.0
+@export var recoil_recovery: float = 10.0
+
+@onready var weapon_holder: Node3D = $Head/Camera3D/WeaponHolder
+@onready var weapon_rest: Vector3 = weapon_holder.position
+
 # Variáveis Dash
 @export var dash_speed: float = 20.0
 @export var dash_duration: float = 0.15
@@ -43,8 +50,11 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 		
+	# Relógio do Dash
 	dash_time_left = move_toward(dash_time_left, 0.0, delta)
 	dash_cooldown_left = move_toward(dash_cooldown_left, 0.0, delta)
+	
+	# Relógio do Tiro
 	fire_cooldown_left = move_toward(fire_cooldown_left, 0.0, delta)
 	
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -84,6 +94,8 @@ func _physics_process(delta: float) -> void:
 # Tiro
 func shoot() -> void:
 	fire_cooldown_left = fire_cooldown
+	weapon_holder.position.z = weapon_rest.z + recoil_distance
+	weapon_holder.rotation.x = deg_to_rad(recoil_angle)
 	shoot_ray.force_raycast_update()
 
 	if shoot_ray.is_colliding():
@@ -91,3 +103,8 @@ func shoot() -> void:
 		print("Acertou: ", target_hit.name)
 	else:
 		print("Errou")
+		
+func _process(delta: float) -> void:
+	var weight: float = recoil_recovery * delta
+	weapon_holder.position = weapon_holder.position.lerp(weapon_rest, weight)
+	weapon_holder.rotation.x = lerp(weapon_holder.rotation.x, 0.0, weight)

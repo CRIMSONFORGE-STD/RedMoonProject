@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dd4cvc8ih5gdx"]
 
 [ext_resource type="Script" uid="uid://d2hy5bul3k3ra" path="res://scenes/player/player.gd" id="1_8afob"]
+[ext_resource type="PackedScene" uid="uid://byklkvhfbs381" path="res://assets/weapons/revolver/revolver.glb" id="2_dovo2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8afob"]
 
@@ -17,6 +18,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 
 [node name="ShootRay" type="RayCast3D" parent="Head/Camera3D" unique_id=83768777]
 target_position = Vector3(0, 0, -100)
+
+[node name="WeaponHolder" type="Node3D" parent="Head/Camera3D" unique_id=863240984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.2, -0.45)
+
+[node name="revolver" parent="Head/Camera3D/WeaponHolder" unique_id=1066902175 instance=ExtResource("2_dovo2")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1421916200]
 
