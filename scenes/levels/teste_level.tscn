@@ -6,6 +6,12 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_oln6m"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_oln6m"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l6o1k"]
+size = Vector3(1, 2, 1)
+
 [node name="TesteLevel" type="Node3D" unique_id=1863505888]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1301058699]
@@ -21,5 +27,14 @@ mesh = SubResource("BoxMesh_oln6m")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=884379931]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
 
-[node name="CharacterBody3D" parent="." unique_id=602021442 instance=ExtResource("1_oln6m")]
+[node name="Player" parent="." unique_id=602021442 instance=ExtResource("1_oln6m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Alvo" type="StaticBody3D" parent="." unique_id=1118787211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Alvo" unique_id=784294027]
+shape = SubResource("BoxShape3D_oln6m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Alvo" unique_id=509874319]
+mesh = SubResource("BoxMesh_l6o1k")

@@ -6,6 +6,11 @@ extends CharacterBody3D
 @export var acceleration: float = 60.0
 @export var friction: float = 50.0
 
+#Variáveis de tiro
+@export var fire_cooldown: float = 0.4
+var fire_cooldown_left: float = 0.0
+@onready var shoot_ray: RayCast3D = $Head/Camera3D/ShootRay
+
 # Variáveis Dash
 @export var dash_speed: float = 20.0
 @export var dash_duration: float = 0.15
@@ -40,6 +45,7 @@ func _physics_process(delta: float) -> void:
 		
 	dash_time_left = move_toward(dash_time_left, 0.0, delta)
 	dash_cooldown_left = move_toward(dash_cooldown_left, 0.0, delta)
+	fire_cooldown_left = move_toward(fire_cooldown_left, 0.0, delta)
 	
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -70,4 +76,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = jump_velocity
 	
+	if Input.is_action_just_pressed("shoot") and fire_cooldown_left <= 0.0:
+		shoot()
+	
 	move_and_slide()
+	
+# Tiro
+func shoot() -> void:
+	fire_cooldown_left = fire_cooldown
+	shoot_ray.force_raycast_update()
+
+	if shoot_ray.is_colliding():
+		var target_hit: Object = shoot_ray.get_collider()
+		print("Acertou: ", target_hit.name)
+	else:
+		print("Errou")
