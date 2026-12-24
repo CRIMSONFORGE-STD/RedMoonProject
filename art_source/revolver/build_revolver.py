@@ -3,7 +3,7 @@
 Rodar na raiz do projeto:
   blender -b --factory-startup -P art_source/revolver/build_revolver.py
 
-As medidas estao em pixels do desenho (concept_revolver.png), entao da para
+As medidas estao em pixels do desenho (revolver_concept.png, no Drive do estudio), entao da para
 ajustar uma peca olhando a coordenada direto na imagem. SCALE converte para metros.
 Eixos no Blender: cano = +Y, cima = +Z  ->  no Godot: cano = -Z, cima = +Y.
 """
